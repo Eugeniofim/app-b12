@@ -180,7 +180,23 @@ B12.carregar = function () {
   /* O modo demonstração enche a tela para apresentação. Quando o cliente
      começa a usar valendo, ele some e NUNCA volta — senão o Caixa mistura
      lançamento falso com dinheiro de verdade. Ver B12.sairDaDemo(). */
-  if (A.demo === undefined) A.demo = true;
+  /* 05/12/2026: quem manda é B12.DEMO_DE_FABRICA (config.js). Sem a chave,
+     continua ligando como sempre — as cópias de demonstração não mudam. */
+  if (A.demo === undefined) A.demo = (B12.DEMO_DE_FABRICA !== false);
+
+  /* 05/12/2026 — O APARELHO QUE JÁ TINHA A DEMONSTRAÇÃO LIMPA SOZINHO.
+     O Eugênio, na véspera de entregar: "deixa a versão valendo somente".
+     Só desligar de fábrica não bastava: os celulares do Dhalsin e da Dália
+     já tinham a demonstração gravada dentro deles, e nenhuma atualização de
+     código apaga dado guardado no aparelho. Eles iam continuar vendo
+     movimento inventado e achando que era versão velha.
+     `sairDaDemo` tira SÓ o que está marcado como demonstração (B12.ehDemo):
+     registro de verdade nunca entra nesse filtro. */
+  if (B12.DEMO_DE_FABRICA === false && A.demo !== false) {
+    try { B12.sairDaDemo(); } catch (e) {}
+    A = B12.DB.ajustes;
+  }
+
   if (A.demo) {
     if (!B12.DB.semeado) { B12.semear(); }
     else if (B12.DB.demoDia !== B12.hoje()) { B12.refrescarDemo(); }

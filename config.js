@@ -39,4 +39,18 @@ B12.NUVEM = {
   ligada: true      /* LIGADA em 06/10/2026. Só sincroniza com alguém logado. */
 };
 
+/* 05/12/2026 — A DEMONSTRAÇÃO NASCE DESLIGADA NESTE APP.
+
+   O modo demonstração enche as telas com registros inventados. Serve para
+   APRESENTAR o app a quem ainda não é cliente. A B12 já é cliente: o app dela
+   é o sistema que toca o negócio, e aparelho novo tem de abrir limpo.
+
+   Deixar ligado custou confusão de verdade: o Dhalsin e a equipe abriram o
+   link, viram movimento inventado na tela e entenderam que era "a versão
+   antiga". Não era — era a demonstração se recriando todo dia.
+
+   Quem fizer uma CÓPIA para mostrar a prospect: apagar esta linha (ou pôr
+   true) e a demonstração volta. Sem a linha, o padrão antigo continua valendo. */
+B12.DEMO_DE_FABRICA = false;
+
 window.B12 = B12;
