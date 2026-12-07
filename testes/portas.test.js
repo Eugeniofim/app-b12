@@ -73,8 +73,15 @@ eh('cinco erros ainda trancam por um minuto',
 console.log('\n— o funcionário não vê o dinheiro: as três camadas —');
 eh('1. o menu: Financeiro é só do dono',
   /\{ id:'dinheiro',\s*nome:'Financeiro', so:'dono'/.test(adm));
-eh('1. o menu: Estação B12 é só do dono',
-  /\{ id:'estacao',\s*nome:'Estação B12',\s*so:'dono'/.test(adm));
+/* 07/12/2026: a Estação B12 abriu para a equipe nas telas de operação.
+   O cadeado que importa mudou de lugar: agora é sub-aba por sub-aba. */
+eh('1. o menu: Estação B12 abriu, mas as telas de dinheiro não',
+  /\{ id:'estacao',\s*nome:'Estação B12',\s*$/m.test(adm.split('\n').filter(l=>l.includes("id:'estacao'"))[0] || '') ||
+  !/\{ id:'estacao',\s*nome:'Estação B12',\s*so:'dono'/.test(adm));
+['visao','vtravessia','vpatio','gestao','intel','dados','ia'].forEach(function (id) {
+  eh("1. o menu: " + id + " continua só do dono",
+     new RegExp("\\['" + id + "','[^']*', *'dono'\\]").test(adm));
+});
 eh('2. a tela: pedir a página pelo nome também não entra',
   /g\.so && !B12\.pode\(g\.so\)/.test(adm));
 eh('3. o banco: lançamentos só respondem para o dono',

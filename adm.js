@@ -198,7 +198,7 @@ function grafRosca(alvo, fatias) {
    virou sub-aba. `so:'dono'` é cadeado de verdade: a funcionária não vê o
    grupo, e pedir a página pelo nome também não entra. */
 var GRUPOS = [
-  { id:'hoje',      nome:'Hoje',      sub:[['hoje','O dia'], ['agenda','Agenda', 'dono']] },
+  { id:'hoje',      nome:'Hoje',      sub:[['hoje','O dia'], ['agenda','Agenda']] },
   /* 12/11/2026, pedido do Eugênio: o Pátio saiu de "Horário de travessia" e
      veio para cá. Faz sentido na cabeça de quem atende: no balcão a pessoa
      chega e o atendente cadastra DUAS coisas — a travessia dela e o carro
@@ -212,7 +212,7 @@ var GRUPOS = [
      é uma linha. Os dados em B12.DB.marinheiros não são tocados. */
   { id:'balcao',    nome:'Cadastro',
     sub:[['balcao','Náutico'], ['patio','Estacionamento'],
-         ['clientes','Clientes'], ['prosp','Prospecção', 'dono']] },
+         ['clientes','Clientes'], ['prosp','Prospecção']] },
   /* "Quem volta" morava em Hoje e o Eugênio foi procurar a criação dos
      horários de retorno aqui, na Travessia — que é onde a cabeça dele põe
      horário. Mudou de lugar: horário de ida e horário de volta no mesmo
@@ -250,16 +250,26 @@ var GRUPOS = [
   /* 12/11/2026, pedido do Eugênio: a barra de cima fica só com o que ele abre
      TODO DIA. A Visão geral é leitura de dono — entra aqui, em primeiro, que
      é onde ele vai olhar quando quiser o retrato do negócio. */
-  { id:'estacao',   nome:'Estação B12',   so:'dono',
+  /* 07/12/2026, pedido do Eugênio: "dentro do PAINEL B12 (funcionários)
+     liberar tudo o que tem no do proprietário mas sem acesso a FINANCEIRO".
+     O grupo deixou de ser cadeado inteiro: a equipe entra e vê o que serve
+     para TOCAR a operação. O que mostra DINHEIRO do negócio (Visão geral,
+     Travessias e Estacionamento em números, Gestão, Inteligência) continua
+     só do dono — senão o Financeiro estaria trancado pela frente e aberto
+     pelos fundos. Dados (nuvem, backup, PIN) e Assistente também ficam:
+     o Assistente alcança TODAS as abas, então quem o abre lê o caixa. */
+  { id:'estacao',   nome:'Estação B12',
     /* "em números" porque estas três são LEITURA: gráfico e total do período.
        Quem opera o estacionamento vai em Cadastro → Estacionamento. Sem o
        sufixo, a palavra "Estacionamento" apareceria em duas abas diferentes
        do mesmo app, levando a telas que não fazem a mesma coisa. */
-    sub:[['visao','Visão geral'], ['vtravessia','Travessias em números'],
-         ['vpatio','Estacionamento em números'],
-         ['gestao','Gestão'], ['sobre','A empresa'], ['manut','Manutenção'],
-         ['oper','Operação'], ['dados','Dados'], ['intel','Inteligência'],
-         ['ia','Assistente']] },
+    sub:[['visao','Visão geral', 'dono'],
+         ['vtravessia','Travessias em números', 'dono'],
+         ['vpatio','Estacionamento em números', 'dono'],
+         ['gestao','Gestão', 'dono'],
+         ['sobre','A empresa'], ['manut','Manutenção'], ['oper','Operação'],
+         ['dados','Dados', 'dono'], ['intel','Inteligência', 'dono'],
+         ['ia','Assistente', 'dono']] },
 ];
 
 

@@ -49,8 +49,20 @@ console.log('\n— nada foi perdido no caminho —');
   eh('"' + id + '" continua na Estação B12',
     estacao.sub.some(s => s[0] === id));
 });
-eh('a Estação B12 continua trancada para a equipe',
-  estacao.so === 'dono');
+/* 07/12/2026: "liberar tudo o que tem no do proprietário mas sem acesso a
+   FINANCEIRO". A Estação B12 deixou de ser cadeado inteiro — a equipe entra
+   e vê o que serve para TOCAR a operação. O que mostra dinheiro do negócio
+   continua só do dono, senão o Financeiro estaria trancado pela frente e
+   aberto pelos fundos. */
+eh('a Estação B12 abriu para a equipe', !estacao.so);
+const soDono = id => (estacao.sub.filter(s => s[0] === id)[0] || [])[2] === 'dono';
+['visao','vtravessia','vpatio','gestao','intel'].forEach(id =>
+  eh('mas ' + id + ' (mostra dinheiro) continua só do dono', soDono(id)));
+eh('Dados (nuvem, backup, PIN) continua só do dono', soDono('dados'));
+/* o Assistente alcança TODAS as abas: quem o abre lê o caixa por tabela */
+eh('Assistente continua só do dono (ele alcança o Financeiro)', soDono('ia'));
+['sobre','manut','oper'].forEach(id =>
+  eh(id + ' (operação) está aberto para a equipe', !soDono(id)));
 
 console.log('\n— a barra de cima é o dia a dia —');
 /* 24/11/2026: "Horário de travessia" virou "Horários de retorno" — a ida foi
@@ -137,8 +149,8 @@ eh('a barra de cima tem 6 grupos ou menos',
   eh('a página "' + id + '" não ficou órfã',
     GRUPOS.some(g => g.sub.some(s => s[0] === id)));
 });
-eh('a Prospecção continua só para o dono',
-  cadastro.sub.filter(s => s[0] === 'prosp')[0][2] === 'dono');
+eh('a Prospecção abriu para a equipe',
+  !cadastro.sub.filter(s => s[0] === 'prosp')[0][2]);
 eh('mas o Cadastro segue aberto para a equipe',
   !cadastro.so);
 
