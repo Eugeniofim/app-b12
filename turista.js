@@ -870,11 +870,9 @@ B12.pintarIlha = function () {
     fotoTopo('fotos/ilha-heroi.jpg', 'Litoral do Paraná', 'Ilha do Mel',
       'O que fazer, praias, gastronomia, hospedagem e pontos turísticos', 'inicio', true) +
 
-    '<div class="chips-info entra entra-1">' +
-      '<div class="chip-info"><small>Onde a lancha chega</small><b>2</b><small class="sub">Brasília e Encantadas</small></div>' +
-      '<div class="chip-info"><small>Carros</small><b>0</b><small class="sub">só a pé ou de barco</small></div>' +
-      '<div class="chip-info"><small>Visitantes</small><b>5 mil</b><small class="sub">limite por dia</small></div>' +
-    '</div>' +
+    /* 07/12/2026, pedido do Eugênio: saíram os três cartões de números da
+       Ilha (onde a lancha chega, carros, visitantes). O texto logo abaixo
+       já conta as mesmas coisas em uma frase, e melhor. */
 
     '<div class="cx entra entra-1"><p class="lead">Dois morros de mata atlântica costurados por ' +
     'uma faixa de areia, no meio da baía de Paranaguá. Não entram carros, o número de visitantes ' +
